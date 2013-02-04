@@ -3,8 +3,8 @@
 * **master branch** lastest stable version, safe for production usage
 * **development branch**  cutting edge version with latest additions. Could contain bugs, be careful!
 
-## Working on issues/features
-When working on an issue or a new feature, all work will be created in a new branch named `issues/[issue_number]`
+## New issues/features
+When working on an issue or a new feature, a new branch named `issues/[issue_number]` will be created for that task
 
 This "feature branches" are just for internal development use, and will probably not be safe for an end user.
 
