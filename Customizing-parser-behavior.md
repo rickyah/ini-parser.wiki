@@ -12,7 +12,7 @@ You can access and modify the configuration for the parser using the Configurati
 > With a configuration object you can redefine how the parser will handle special items in the ini file. For example you can redefine the comment regex so it just treat text as a comment iff the comment caracter is the first in the line.
 > You can also change the set of characters used to define elements in the ini file (e.g. change the 'comment' caracter from ';' to '#') You can also define how the parser should treat errors, or how liberal or conservative should it be when parsing files with "strange" formats.
 
-Please see the [`IIniParserConfiguration`](https://github.com/rickyah/ini-parser/blob/master/src/IniFileParser/Model/Configuration/IIniParserConfiguration.cs) interface specification for the complete description of all configuration options.
+This is a list of the configuration options as defined in the [`IIniParserConfiguration`](https://github.com/rickyah/ini-parser/blob/master/src/IniFileParser/Model/Configuration/IIniParserConfiguration.cs) interface specification:
 
 **type** | **Name** | **Description**
 ----|------|----
@@ -29,3 +29,6 @@ Regex | SectionRegex | Regular expression used to match a section string
 char | SectionStartChar | Sets the char that defines the start of a section name. Defaults to character '['
 bool | SkipInvalidLines | If set to `true`, when the parser finds an invalid line, it just skips it instead of throwing a `ParseException` or returning null when parsing (if exceptions are disabled because the property `ThrowExceptionsOnError` is set to `false`). Defaults to `false`
 bool | ThrowExceptionsOnError | If `true` the parser will thrown an exception if an error is found. If `false` the parser will just stop execution and return a `null` value as result . Defaults to `true`.
+
+
+If you need a fine grainer customization for the parsing, you can create a derived class from `IniDataParser` and overwrite some methods. Please see [Modifying Parser][Modifying Parser]
