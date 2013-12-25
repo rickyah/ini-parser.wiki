@@ -2,7 +2,7 @@ If you need a fine-grainer customization for the parsing algorithm, you can crea
 
 Please note that if you just want to change some small aspects of the parsing (like changing the character used to define a comment) maybe you can save time just creating a custom configuration for the parser. See the page [Customizing parser behavior](https://github.com/rickyah/ini-parser/wiki/Customizing-parser-behavior) for more information.
 
-All the steps in the parsing algorithm are performed using protected methods so it can be modified in derived classes. This is an special case of the [Template Method Pattern[(http://en.wikipedia.org/wiki/Template_method_pattern) w
+All the steps in the parsing algorithm are performed using protected methods so it can be modified in derived classes. This is an special case of the [Template Method Pattern](http://en.wikipedia.org/wiki/Template_method_pattern)
 
 
 Here is a list of the methods that should be changed in derived classes in order to modify the parser. Check the code if you need more insights. 
