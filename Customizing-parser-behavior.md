@@ -10,4 +10,4 @@ IIniParserConfiguration documentation from the code:
 > With a configuration object you can redefine how the parser will handle special items in the ini file. For example you can redefine the comment regex so it just treat text as a comment iff the comment caracter is the first in the line.
 > You can also change the set of characters used to define elements in the ini file (e.g. change the 'comment' caracter from ';' to '#') You can also define how the parser should treat errors, or how liberal or conservative should it be when parsing files with "strange" formats.
 
-Please see the [`IIniParserConfiguration](https://github.com/rickyah/ini-parser/blob/master/src/IniFileParser/Model/Configuration/IIniParserConfiguration.cs) interface specification for a list of configuration options.
+Please see the [`IIniParserConfiguration`](https://github.com/rickyah/ini-parser/blob/master/src/IniFileParser/Model/Configuration/IIniParserConfiguration.cs) interface specification for a list of configuration options.
