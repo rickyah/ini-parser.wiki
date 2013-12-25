@@ -3,7 +3,11 @@
 * **master branch** lastest stable version, safe for production usage
 * **development branch** cutting edge version with latest additions. Should be usable, but could contain bugs, so be careful if you use it.
 
-## New issues/features
-When working on an issue or a new feature, a new branch named `feature/[issue_number]` will be created for that task. This _feature branches_ are just for internal development use, and will probably not be safe for an end user.
+## New features / bug fixes 
+When working on a new feature, a branch named `feature/[github_issue_id]` will be created for that task.
+(e.g. `feature/3561` will refer to the feature described in the issue with id 3561)
+This _feature branches_ are just for internal development use, and will probably not be safe for an end user.
 
-Once an issue is fixed/finished and tested it will be merged into the development branch using a Github Pull Request.
+Bug fixes use the same treatment but using a `fix/[github_issue_id]` branch name.
+
+Once an issue is fixed/finished and tested it will be merged into the development branch via Pull Request.
