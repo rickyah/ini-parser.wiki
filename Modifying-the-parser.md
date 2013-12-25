@@ -1,7 +1,6 @@
-If you need a fine-grainer customization for the parsing operation you can create a derived class from `IniDataParser` and overwrite some methods.
+If you need a fine-grainer customization for the parsing algorithm, you can create a derived class from `IniDataParser` and overwrite the methods that control the operations for the parsing (e.g. the methods that checks if a line is a comment, a section or a key value assignment, etc)
 
-Please note that if you just want to change some small aspects of the parsing (like changing the character used to define a comment) maybe you can save some time just creating a custom configuration for the parser. See the page [Customizing parser behavior](https://github.com/rickyah/ini-parser/wiki/Customizing-parser-behavior) for more information.
-
+Please note that if you just want to change some small aspects of the parsing (like changing the character used to define a comment) maybe you can save time just creating a custom configuration for the parser. See the page [Customizing parser behavior](https://github.com/rickyah/ini-parser/wiki/Customizing-parser-behavior) for more information.
 
 All the steps in the parsing algorithm are performed using protected methods so it can be modified in derived classes. This is an special case of the [Template Method Pattern[(http://en.wikipedia.org/wiki/Template_method_pattern) w
 
