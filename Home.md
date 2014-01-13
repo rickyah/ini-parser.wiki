@@ -133,6 +133,9 @@ setUpdate = 100
 ;Maximum errors before quitting
 setMaxErrors = 2
 
+[UI]
+fullscreen = false
+
 ;Users allowed to access the system
 ;format: user = pass
 [Users]
