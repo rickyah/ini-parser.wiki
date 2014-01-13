@@ -2,7 +2,7 @@ If you want to contribute to the development of this project, just fork it, defi
 
 The organization of this repository is as follow:
 
-### Repository master and development branches
+### Master and development branches
 
 * **master branch** lastest stable version, safe for production usage.
 * **development branch** cutting edge version with latest additions. Should be usable, but could contain bugs, so be careful if you use it. Please make all PR to this branch.
