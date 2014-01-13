@@ -24,7 +24,7 @@ key = value
 # Details
 First, we must create an instance of a file INI parser
 
-```
+```csharp
 //Create an instance of a ini file parser
 var parser = new IniDataParser();
 ```
@@ -37,8 +37,8 @@ var parser = new FileIniDataParser();
 
 Now we can get the INI Data using the Method `LoadFile` from the parser object. This returns a new `IniData` instance which contains all the data parsed from the INI file:
 
-```
-//Load the INI file which also parses the INI data
+```csharp
+// This load the INI file, reads the data contained in the fail, and parses that data
 IniData parsedData = parser.LoadFile("TestIniFile.ini");
 ```
 
@@ -48,7 +48,7 @@ Each `SectionData` holds a string with the section's name, a list of strings hol
 # Accessing the data
 The DataCollection types implements `IEnumerator<T>` so data can be iterated with a `for each` loop:
 
-```
+```csharp
 //Iterate through all the sections
 foreach (SectionData section in data.Sections)
 {
@@ -64,7 +64,7 @@ foreach (SectionData section in data.Sections)
 # Direct access
 Also, we can access the data directly if we know the name of the section and key we need
 
-```
+```csharp
 //This line gets the SectionData from the section "GeneralConfiguration"
 KeyDataCollection keyCol = data["GeneralConfiguration"];
 
@@ -75,15 +75,15 @@ string directValue = keyCol["setUpdate"];
 directValue = data["GeneralConfiguration"]["setUpdate"];
 ```
 
-The parsed data can also be mofified that way:
-```
+The parsed data can also be easely mofified:
+```csharp
 data["GeneralConfiguration"]["setUpdate"] = "newValue";
 ```
 
 # Adding or removing sections or keys in the sections
 You can programaticaly add or remove both sections and key/value pairs of the sections
 
-```
+```csharp
 //Make a copy of the parsed data
 IniData newData = parser.ParsedData;
 
@@ -102,45 +102,23 @@ newData.Sections.RemoveSection("Users");
 # Saving the file
 Either if you make modifications to the parsed data, or if you create a new `IniData` instance and populate it, you probably want the data to be saved to a file. To do that, just use the 'SaveFile' method from the `FileIniDataParser` instance: 
 
-```
+```csharp
 //Get the data
 IniData parsedINIDataToBeSaved;
 //Save the file
 parser.SaveFile("newINIfile.ini", parsedINIDataToBeSaved);
 ```
 
-# Relaxed parsing and global section
-As INI file format is not an standard and implementations varies, an special parsing methods is implemented. Just call any parsing method using the two parameter overload, where the second parameter is a boolean. If that parameter is set to true the following rules are applied:
-* INI files with key/value pairs with no section will be stored in the "global" special section:
-```
-/*
-special_ini_file.ini contents:
-myKey = I'm in the global section!
+You can also create a `string` with the contents of an INI file using the `IniData.ToString()` method.
 
-[Section1]
-myKey2 = value2
-*/
-IniData parsedData = parser.LoadFile("special_ini_file.ini");
-var myValue = parsedData.Global["myKey"]; // myValue contains string "I'm in the global section!"
-```
+```csharp
+// This string contains the ini data from the example file
+string iniDataAlreadyReadElseWhere;
+IniDataParser parser = new IniDataParser();
 
-* The Ini file can have sections with the same name. All key value pairs will be in the proper section. If the relaxed parsing is not used in an INI file with two ore more sections with the same name, an exception will be thrown.
+IniData data = parser.parse(iniDataAlreadyReadElseWhere);
 
-# Advance usages
-You can change the characters used as delimiters in the ini file:
-```
-// Parsers inherit from StreamIniDataParser, so this properties
-// are available for all parsers
-StreamIniDataParser parser = new StreamIniDataParser();
-
-// Change character used as comment delimiter (defaults to ';')
-parser.CommentDelimiter = '#';
-
-// Change character used as key-value separator (defaults to '=')
-parser.KeyValueDelimiter = '-';
-
-// Change characters used as section delimiters (defaults to '[' and ']')
-parser.SectionDelimiters = new char[] { '<', '>' };
+Console.WriteLine(data.ToString());
 ```
 
 ----
