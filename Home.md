@@ -59,7 +59,7 @@ foreach (SectionData section in data.Sections)
 ```
 
 # Direct access
-Also, we can access the data directly if we know the name of the section and key we need
+We can access the data directly if we know the name of the section and key we need
 
 ```csharp
 //This line gets the SectionData from the section "GeneralConfiguration"
@@ -77,8 +77,8 @@ The parsed data can also be easely mofified:
 data["GeneralConfiguration"]["setUpdate"] = "newValue";
 ```
 
-# Adding or removing sections or keys in the sections
-You can programaticaly add or remove both sections and key/value pairs of the sections
+# Adding or removing sections or keys
+You can programaticaly add or remove either sections and/or key/value pairs:
 
 ```csharp
 //Make a copy of the parsed data
@@ -130,7 +130,7 @@ The INI file used in the example contains the following info:
 ;Update rate in msecs
 setUpdate = 100
 
-;Maximun errors before quit
+;Maximum errors before quitting
 setMaxErrors = 2
 
 ;Users allowed to access the system
