@@ -74,7 +74,7 @@ directValue = data["GeneralConfiguration"]["setUpdate"];
 
 The parsed data can also be easely mofified:
 ```csharp
-data["GeneralConfiguration"]["setUpdate"] = "newValue";
+data["GeneralConfiguration"]["setUpdate"] = "150";
 ```
 
 # Adding or removing sections or keys
