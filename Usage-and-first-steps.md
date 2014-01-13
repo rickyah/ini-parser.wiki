@@ -26,10 +26,16 @@ First, we must create an instance of a file INI parser
 
 ```
 //Create an instance of a ini file parser
-IniParser.FileIniDataParser parser = new FileIniDataParser();
+var parser = new IniDataParser();
+```
+The ini parser can only work with INI from a string, so if you want to parse a file or get the ini data from other sources, you can use some of the provide helper classes `FileIniParser` or `StreamIniParser`
+
+```csharp
+// Use a FileIniDataParser instance to easily parse or persist ini files.
+var parser = new FileIniDataParser();
 ```
 
-Now we can access the INI Data using the Method `LoadFile` from the parser object. This returns a new `IniData` instance which contains all the data parsed from the INI file:
+Now we can get the INI Data using the Method `LoadFile` from the parser object. This returns a new `IniData` instance which contains all the data parsed from the INI file:
 
 ```
 //Load the INI file which also parses the INI data
