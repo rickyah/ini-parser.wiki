@@ -1,5 +1,6 @@
 ### Start begin using the simple ini parser
 This page will show code examples that will help you use this parser for reading the contents of an INI file. 
+See the (configuring papge)[https://github.com/rickyah/ini-parser/wiki/Configuring-parser-behavior] to learn how to change the behavior when parsing files.
 
 # INI File structure
 An INI file const of various sections, each of one defines various unique keys with an unique value assigned to each key.
@@ -17,15 +18,14 @@ So, a simple INI file could be writen like this:
 key = value
 ```
 
-
 # Details
-First, we must create an instance of a file INI parser
+The first thing to do is create an instance of a INI parser
 
 ```csharp
 //Create an instance of a ini file parser
 var parser = new IniDataParser();
 ```
-The ini parser can only work with INI from a string, so if you want to parse a file or get the ini data from other sources, you can use some of the provide helper classes `FileIniParser` or `StreamIniParser`
+The ini parser can only work with INI data in a string, so if you want to parse a file or get the ini data, you can use some of the provided helper classes (`FileIniParser` or `StreamIniParser`), or just read the ini data source from whatever source as an string by yourself, and then use the `IniDataParser.Parse` method.
 
 ```csharp
 // Use a FileIniDataParser instance to easily parse or persist ini files.
