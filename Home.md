@@ -1,4 +1,4 @@
-### Start begin using the simple ini parser
+### First steps
 This page will show code examples that will help you use this parser for reading the contents of an INI file. 
 See the [configuring page](https://github.com/rickyah/ini-parser/wiki/Configuring-parser-behavior) to learn how to change the  when parsing files.
 
