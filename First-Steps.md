@@ -1,8 +1,7 @@
-### First steps
 This page will show code examples that will help you use this parser for reading the contents of an INI file. 
 See the [configuring page](https://github.com/rickyah/ini-parser/wiki/Configuring-parser-behavior) to learn how to change the  when parsing files.
 
-# INI File structure
+## INI File structure
 An INI file const of various sections, each of one defines various unique keys with an unique value assigned to each key.
 
 Sections are declared as a unique word enclosed in square brackets. Spaces enclosed into the square bracktes are ignored, but the section must be defined with an unique word( [    sampleSection ] )
