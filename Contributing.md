@@ -17,6 +17,4 @@ Bug fixes use the same treatment but using a `fix/[github_issue_id]` branch name
 Once an issue is fixed/finished and tested it will be merged into the development branch via Pull Request.
 
 ## Contributors
- - Kazuyuki Ohgushi ([@kzgs](https://github.com/kzgs)) For the AssignmentSpacer configuration option. ([See PR](https://github.com/rickyah/ini-parser/pull/37))
-
- - Anthony Mastrean ([@anthonymastrean](https://github.com/AnthonyMastrean)) For the NuGet package, and build automation system. ([See PR](https://github.com/rickyah/ini-parser/pull/36))
+Thanks to all people that contributed to this project: https://github.com/rickyah/ini-parser/graphs/contributors
