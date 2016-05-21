@@ -18,6 +18,14 @@ key = value
 ```
 
 # Details
+
+All code examples expect the following using clauses:
+
+```csharp
+using IniParser;
+using IniParser.Model;
+```
+
 The first thing to do is create an instance of a INI parser
 
 ```csharp
