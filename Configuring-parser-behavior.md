@@ -28,5 +28,6 @@ Regex | SectionRegex | Regular expression used to match a section string
 char | SectionStartChar | Sets the char that defines the start of a section name. Defaults to character '['
 bool | SkipInvalidLines | If set to `true`, when the parser finds an invalid line, it just skips it instead of throwing a `ParseException` or returning null when parsing (if exceptions are disabled because the property `ThrowExceptionsOnError` is set to `false`). Defaults to `false`
 bool | ThrowExceptionsOnError | If `true` the parser will thrown an exception if an error is found. If `false` the parser will just stop execution and return a `null` value as result . Defaults to `true`.
+string | NewLineStr | The string to use as NewLine. Used only when creating an ini string from an `IniData` structure, using an `IIniDataFormatter` This allows, for example, to create ini files with unix-like endline strings on windows. The default value is the correct new line character/string used for the system this library is executing on.
 
 If you need a fine grainer customization for the parsing, you can create a derived class from `IniDataParser` and overwrite some methods. Please see the page [Modifying Parser](https://github.com/rickyah/ini-parser/wiki/Customizing-the-parser)
