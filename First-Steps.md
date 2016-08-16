@@ -39,11 +39,13 @@ The ini parser can only work with INI data in a string, so if you want to parse 
 var parser = new FileIniDataParser();
 ```
 
-Now we can get the INI Data using the Method `LoadFile` from the parser object. This returns a new `IniData` instance which contains all the data parsed from the INI file:
+Now we can get the INI Data using the Method `ReadFile` from the parser object. This returns a new `IniData` instance which contains all the data parsed from the INI file:
 
 ```csharp
+var parser = new FileIniDataParser();
+
 // This load the INI file, reads the data contained in the fail, and parses that data
-IniData parsedData = parser.LoadFile("TestIniFile.ini");
+IniData data = parser.ReadFile("TestIniFile.ini");
 ```
 
 All Sections inside the ini file are represented by a `SectionDataCollection`, which is nothing more than a collection of `SectionData` instances.
@@ -88,41 +90,42 @@ data["GeneralConfiguration"]["setUpdate"] = "150";
 You can programaticaly add or remove either sections and/or key/value pairs:
 
 ```csharp
-//Make a copy of the parsed data
-IniData newData = parser.ParsedData;
+var parser = new FileIniDataParser();
+IniData data = parser.ReadFile("TestIniFile.ini");
 
 //Add a new section and some keys
-newData.Sections.AddSection("newSection");
-newData["newSection"].AddKey("newKey1", "value1");
-newData["newSection"].AddKey("newKey2", "value5");
+data.Sections.AddSection("newSection");
+data["newSection"].AddKey("newKey1", "value1");
+data["newSection"].AddKey("newKey2", "value5");
 
 //Remove the last key
-newData["newSection"].RemoveKey("newKey2");
+data["newSection"].RemoveKey("newKey2");
 
 //Remove the 'Users' section from the file and all keys and comments associated to it
-newData.Sections.RemoveSection("Users");
+data.Sections.RemoveSection("Users");
 ```
 
 # Saving the file
 Either if you make modifications to the parsed data, or if you create a new `IniData` instance and populate it, you probably want the data to be saved to a file. To do that, just use the 'SaveFile' method from the `FileIniDataParser` instance: 
 
 ```csharp
+var parser = new FileIniDataParser();
+
 //Get the data
 IniData parsedINIDataToBeSaved;
+
 //Save the file
-parser.SaveFile("newINIfile.ini", parsedINIDataToBeSaved);
+parser.WriteFile("newINIfile.ini", parsedINIDataToBeSaved);
 ```
 
-You can also create a `string` with the contents of an INI file using the `IniData.ToString()` method.
+You can also create an `string` with the contents of an INI file using the `IniData.ToString()` method.
 
 ```csharp
-// This string contains the ini data from the example file
-string iniDataAlreadyReadElseWhere;
-IniDataParser parser = new IniDataParser();
+    IniData data = new IniData();
 
-IniData data = parser.parse(iniDataAlreadyReadElseWhere);
+  data["Section1"]["key1"] = "value1";
 
-Console.WriteLine(data.ToString());
+  Console.WriteLine(data.ToString());
 ```
 
 ----
