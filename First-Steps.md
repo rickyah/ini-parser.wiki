@@ -44,7 +44,8 @@ Now we can get the INI Data using the Method `ReadFile` from the parser object. 
 ```csharp
 var parser = new FileIniDataParser();
 
-// This load the INI file, reads the data contained in the fail, and parses that data
+// This load the INI file, reads the data contained in the fail, 
+// and parses that data
 IniData data = parser.ReadFile("TestIniFile.ini");
 ```
 
@@ -74,7 +75,8 @@ We can access the data directly if we know the name of the section and key we ne
 //This line gets the SectionData from the section "GeneralConfiguration"
 KeyDataCollection keyCol = data["GeneralConfiguration"];
 
-//This line gets the KeyData form the key "setUpdate" defined in the section "GeneralConfiguration"
+//This line gets the KeyData form the key "setUpdate"
+//defined in the section "GeneralConfiguration"
 string directValue = keyCol["setUpdate"];
 
 //But is easier to get the value in one shot:
@@ -101,7 +103,8 @@ data["newSection"].AddKey("newKey2", "value5");
 //Remove the last key
 data["newSection"].RemoveKey("newKey2");
 
-//Remove the 'Users' section from the file and all keys and comments associated to it
+//Remove the 'Users' section from the file and all keys and 
+//comments associated to it
 data.Sections.RemoveSection("Users");
 ```
 
