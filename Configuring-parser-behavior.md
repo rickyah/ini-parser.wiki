@@ -15,8 +15,8 @@ This is a list of the configuration options as defined in the [`IIniParserConfig
 
 **type** | **Name** | **Description**
 ----|------|----
-bool | AllowCreateSectionsOnFly | If `true`, if you try to add a key to a non existing section, the section is automatically created on the fly instead of throwing an exception. Defaults to `false`. 
-bool | AllowDuplicateKeys | If duplicate keys are find in a section and this is `false` the parser will stop with an error. If it is `true` the value of the duplicate key will be the last value asigned to the key. Defaults to `false`.
+bool | AllowCreateSectionsOnFly |If `true`, if you try to add a key to a non existing section, the section is automatically created on the fly instead of throwing an exception. Defaults to `false`. 
+bool | AllowDuplicateKeys |If duplicate keys are find in a section and this is `false` the parser will stop with an error. If it is `true` the value of the duplicate key will be the last value asigned to the key. Defaults to `false`.
 bool | AllowDuplicateSections | If set to `false` and a duplicate section is found, the parser will stop with an error. If set to `true`, duplicated sections are allowed in the file, but only one `SectionData` element will be created in the `IniData.Sections` collection, effectively merging all the keys in the duplicated sections of the same name. Defaults to `false`.
 bool | AllowKeysWithoutSection | Allows having keys in the file that don't belong to any section. i.e. allows defining keys before defining a section. If set to `false` and keys without a section are defined, the parser will stop with an error. Defaults to `true`.
 string | AssigmentSpacer | Sets the string around KeyValuesAssignmentChar Defaults to the string ' '
