@@ -44,7 +44,7 @@ Now we can get the INI Data using the Method `ReadFile` from the parser object. 
 ```csharp
 var parser = new FileIniDataParser();
 
-// This load the INI file, reads the data contained in the fail, 
+// This load the INI file, reads the data contained in the file, 
 // and parses that data
 IniData data = parser.ReadFile("TestIniFile.ini");
 ```
